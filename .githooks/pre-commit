@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# Display a message before checking files
+echo "Checking files before commit..."
+
+# Get the list of staged files
+FILES=$(git diff --cached --name-only --diff-filter=ACM)
+
+# Check every staged file
+for FILE in $FILES
+do
+    # Skip the hook file itself
+    case "$FILE" in
+        .githooks/pre-commit) continue ;;
+    esac
+
+    # Search for INVALID in the staged file
+    if git show ":$FILE" | grep -q "INVALID"
+    then
+        echo "ERROR: Invalid content found!"
+        echo "Commit blocked!"
+        exit 1
+    fi
+done
+
+# Display success message
+echo "Quality check passed!"
+
+# Allow the commit
+exit 0
