@@ -1,0 +1,16 @@
+name: CI
+
+on: [push]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
+      - name: Check website files
+        run: test -f index.html && test -f style.css
